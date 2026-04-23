@@ -1,0 +1,181 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: #000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.fundo-amor {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #1a0a1f 0%, #000000 100%);
+    overflow: hidden;
+}
+
+#heart {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    filter: drop-shadow(0 0 20px rgba(255, 64, 129, 0.7));
+}
+
+.mensagem-central {
+    text-align: center;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 30px;
+    border-radius: 30px;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 105, 180, 0.3);
+    box-shadow: 0 0 50px rgba(255, 64, 129, 0.3);
+    max-width: 500px;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+    color: #ff69b4;
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px #ff4081;
+    font-weight: bold;
+}
+
+.texto-longo {
+    overflow-y: auto;
+    padding-right: 15px;
+    margin-bottom: 15px;
+    text-align: justify;
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.6;
+    max-height: 180px;
+}
+
+/* Custom Scrollbar para o texto longo */
+.texto-longo::-webkit-scrollbar, 
+.texto-final-novo::-webkit-scrollbar {
+    width: 6px;
+}
+
+.texto-longo::-webkit-scrollbar-thumb, 
+.texto-final-novo::-webkit-scrollbar-thumb {
+    background: #ff69b4;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ff4081;
+}
+
+.texto-longo::-webkit-scrollbar-track, 
+.texto-final-novo::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.contador-container {
+    margin: 15px 0;
+    padding: 15px;
+    background: rgba(255, 105, 180, 0.1);
+    border-radius: 20px;
+    border: 1px dashed rgba(255, 192, 203, 0.4);
+    box-shadow: inset 0 0 15px rgba(255, 105, 180, 0.1);
+}
+
+.contador-container p {
+    color: #ffb6c1; /* Cor rosa para não ficar preto */
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-shadow: 0 0 10px rgba(255, 64, 129, 0.8);
+    margin: 5px 0;
+}
+
+#timer {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.4rem;
+    color: #ffb6c1;
+    font-weight: bold;
+    text-shadow: 0 0 15px rgba(255, 64, 129, 0.9);
+}
+
+.texto-final-novo {
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-top: 15px;
+    text-align: justify;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.texto-final-novo strong {
+    color: #ffb6c1;
+    font-size: 1.1rem;
+    text-shadow: 0 0 10px rgba(255, 64, 129, 0.5);
+    display: block;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* Estilo dos balões que você gosta */
+.mensagem-balao {
+    position: absolute;
+    bottom: -100px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 12px 24px;
+    border-radius: 50px;
+    color: #fff;
+    font-weight: bold;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 182, 193, 0.4);
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+    animation: flutuar 10s linear infinite;
+    z-index: 5;
+    white-space: nowrap;
+}
+
+@keyframes flutuar {
+    0% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateY(-125vh) scale(1.1) rotate(10deg); opacity: 0; }
+}
+
+#music-control {
+    position: fixed; 
+    top: 25px; 
+    right: 25px;
+    width: 55px; 
+    height: 55px;
+    background: rgba(255, 64, 129, 0.5);
+    border-radius: 50%;
+    display: flex; 
+    justify-content: center; 
+    align-items: center;
+    cursor: pointer; 
+    z-index: 100;
+    box-shadow: 0 0 20px rgba(255, 64, 129, 0.4);
+    transition: all 0.3s ease;
+}
+
+#music-control:hover {
+    transform: scale(1.1);
+    background: rgba(255, 64, 129, 0.7);
+}
+
+#music-icon {
+    font-size: 1.5rem;
+}
